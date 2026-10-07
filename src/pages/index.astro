@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatDate, getPlugins } from "../lib/plugins";
+import { ORG, url } from "../config";
+
+const plugins = await getPlugins();
+---
+
+<Base>
+  <div class="wrap">
+    <section class="intro">
+      <h1>JCORE plugins</h1>
+      <p>
+        The WordPress plugins we maintain at {ORG}. Versions, downloads and documentation come straight from each
+        GitHub repository.
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <label>
+        Filter plugins
+        <input id="filter" type="search" placeholder="Name or description" autocomplete="off" />
+      </label>
+      <label>
+        Sort by
+        <select id="sort">
+          <option value="name">Name</option>
+          <option value="released">Latest release</option>
+        </select>
+      </label>
+      <p class="count" id="count" aria-live="polite">{plugins.length} plugins</p>
+    </div>
+
+    <div class="cols" aria-hidden="true">
+      <span>Plugin</span><span>Version</span><span>Released</span><span></span>
+    </div>
+
+    <ol class="plugins" id="list">
+      {
+        plugins.map((p) => (
+          <li
+            class="plugin-row"
+            data-name={p.slug}
+            data-released={p.release?.publishedAt ?? ""}
+            data-search={`${p.slug} ${p.title} ${p.description}`.toLowerCase()}
+          >
+            <div class="title-block">
+              <h2>
+                <a href={url(`plugins/${p.slug}/`)}>{p.title}</a>
+              </h2>
+              {p.description && <p class="desc">{p.description}</p>}
+            </div>
+            {p.release ? (
+              <span class="version">{p.release.version}</span>
+            ) : (
+              <span class="version none">No release</span>
+            )}
+            <span class="released">{formatDate(p.release?.publishedAt ?? null)}</span>
+            {p.release ? (
+              <a class="dl" href={p.release.downloadUrl}>
+                Download zip
+              </a>
+            ) : (
+              <span />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="empty" id="empty" hidden>
+      No plugins match that filter. Try a shorter word, or clear the field to see everything.
+    </p>
+    {
+      plugins.length === 0 && (
+        <p class="empty">
+          No plugins found. Add the <code>jcore-plugin</code> topic to a public repository in {ORG} and rebuild the site.
+        </p>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("#filter")!;
+  const sort = document.querySelector<HTMLSelectElement>("#sort")!;
+  const list = document.querySelector<HTMLOListElement>("#list")!;
+  const count = document.querySelector<HTMLElement>("#count")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  const rows = Array.from(list.querySelectorAll<HTMLLIElement>("li"));
+
+  function update() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of rows) {
+      const match = !q || li.dataset.search!.includes(q);
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    count.textContent = `${shown} ${shown === 1 ? "plugin" : "plugins"}`;
+    empty.hidden = shown > 0 || rows.length === 0;
+  }
+
+  function order() {
+    const byRelease = sort.value === "released";
+    const sorted = [...rows].sort((a, b) =>
+      byRelease
+        ? (b.dataset.released || "").localeCompare(a.dataset.released || "")
+        : a.dataset.name!.localeCompare(b.dataset.name!),
+    );
+    sorted.forEach((li) => list.append(li));
+  }
+
+  input.addEventListener("input", update);
+  sort.addEventListener("change", order);
+</script>

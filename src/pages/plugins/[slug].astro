@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatDate, formatSize, getPlugins } from "../../lib/plugins";
+import { url } from "../../config";
+
+export async function getStaticPaths() {
+  const plugins = await getPlugins();
+  return plugins.map((plugin) => ({ params: { slug: plugin.slug }, props: { plugin } }));
+}
+
+const { plugin: p } = Astro.props;
+const rel = p.release;
+---
+
+<Base title={p.title} description={p.description}>
+  <div class="wrap">
+    <a class="back" href={url()}>All plugins</a>
+
+    <header class="plugin-head">
+      <h1>{p.title}</h1>
+      {p.description && <p class="lede">{p.description}</p>}
+    </header>
+
+    <div class="detail">
+      <article class="prose">
+        {
+          p.readmeHtml ? (
+            <Fragment set:html={p.readmeHtml} />
+          ) : (
+            <p class="no-readme">
+              This repository has no README yet. See the <a href={p.repoUrl}>repository on GitHub</a>.
+            </p>
+          )
+        }
+      </article>
+
+      <aside class="sidebar" aria-label="Plugin details">
+        {
+          rel ? (
+            <>
+              <p class="big-version">{rel.version}</p>
+              <p class="when">Released {formatDate(rel.publishedAt)}</p>
+              <a class="btn" href={rel.downloadUrl}>
+                Download zip{rel.downloadSize ? ` (${formatSize(rel.downloadSize)})` : ""}
+              </a>
+              {rel.downloadKind === "source" && (
+                <p class="hint">This release has no built zip attached, so this is the plain source archive.</p>
+              )}
+            </>
+          ) : (
+            <p class="muted">No release published yet.</p>
+          )
+        }
+
+        <dl class="facts">
+          <div>
+            <dt>Repository</dt>
+            <dd><a href={p.repoUrl}>{p.slug}</a></dd>
+          </div>
+          {p.license && (
+            <div>
+              <dt>License</dt>
+              <dd>{p.license}</dd>
+            </div>
+          )}
+          {rel && (
+            <div>
+              <dt>Release</dt>
+              <dd><a href={rel.url}>{rel.tag} on GitHub</a></dd>
+            </div>
+          )}
+          {p.issuesUrl && (
+            <div>
+              <dt>Issues</dt>
+              <dd><a href={p.issuesUrl}>Report a problem</a></dd>
+            </div>
+          )}
+          {p.homepage && (
+            <div>
+              <dt>Website</dt>
+              <dd><a href={p.homepage}>{p.homepage.replace(/^https?:\/\//, "")}</a></dd>
+            </div>
+          )}
+          <div>
+            <dt>Last commit</dt>
+            <dd>{formatDate(p.pushedAt)}</dd>
+          </div>
+        </dl>
+
+        {
+          rel?.notesHtml && (
+            <details class="notes">
+              <summary>Release notes for {rel.tag}</summary>
+              <div class="prose" set:html={rel.notesHtml} />
+            </details>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</Base>

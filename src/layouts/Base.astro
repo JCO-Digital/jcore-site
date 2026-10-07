@@ -1,0 +1,42 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/instrument-sans";
+import "../styles/global.css";
+import { ORG, SITE_TITLE, url } from "../config";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = `WordPress plugins maintained by ${ORG}.` } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(new Date());
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url()}>{SITE_TITLE}</a>
+        <nav aria-label="External"><a href={`https://github.com/${ORG}`}>{ORG} on GitHub</a></nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Generated from GitHub on {built} (UTC).</span>
+        <a href={url("plugins.json")}>plugins.json</a>
+      </div>
+    </footer>
+  </body>
+</html>
