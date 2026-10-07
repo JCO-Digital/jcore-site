@@ -26,10 +26,11 @@ jobs:
       - uses: withastro/action@v5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Default GitHub Pages address: https://<org>.github.io/<this-repo>/
-          # If you use a custom domain, set SITE_URL to it and BASE_PATH to "/".
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}
+          # Custom domain, set in the repo under Settings, Pages.
+          # Without one, use https://${{ github.repository_owner }}.github.io
+          # and /${{ github.event.repository.name }} instead.
+          SITE_URL: https://jcore.fi
+          BASE_PATH: /
 
   deploy:
     needs: build

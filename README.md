@@ -62,8 +62,10 @@ JCORE_DISCOVERY=prefix npm run dev
 2. In the repository go to **Settings, Pages** and set **Source** to **GitHub Actions**.
 3. Run the **Deploy site** workflow once (Actions tab, Run workflow), or push to `main`.
 
-The site is then at `https://jco-digital.github.io/<repo-name>/`. For a custom domain,
-set `SITE_URL` to it and `BASE_PATH` to `/` in `.github/workflows/deploy.yml`.
+The site is served at `https://jcore.fi/`, the custom domain set under **Settings,
+Pages**. To change the domain, update `SITE_URL` in `.github/workflows/deploy.yml` as
+well. To use the plain GitHub Pages address instead, set `SITE_URL` to
+`https://jco-digital.github.io` and `BASE_PATH` to `/<repo-name>`.
 
 The workflow runs on every push, nightly at 04:00 UTC, on demand, and when a plugin
 repo announces a release (below).
