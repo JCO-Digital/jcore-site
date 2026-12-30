@@ -1,83 +1,111 @@
 ---
 import Base from "../layouts/Base.astro";
 import { formatDate, getPlugins } from "../lib/plugins";
-import { ORG, url } from "../config";
+import { COMPANY, COMPANY_URL, ORG, url } from "../config";
 
 const plugins = await getPlugins();
+const repo = (name: string) => `https://github.com/${ORG}/${name}`;
 ---
 
 <Base>
   <div class="wrap">
     <section class="intro">
-      <h1>JCORE plugins</h1>
+      <h1>WordPress theme, tools and plugins</h1>
       <p>
-        The WordPress plugins we maintain at {ORG}. Versions, downloads and documentation come straight from each
-        GitHub repository.
+        JCORE is what we build our sites with at <a href={COMPANY_URL}>{COMPANY}</a>. All the code listed here is public
+        on GitHub.
       </p>
     </section>
 
-    <div class="toolbar">
-      <label>
-        Filter plugins
-        <input id="filter" type="search" placeholder="Name or description" autocomplete="off" />
-      </label>
-      <label>
-        Sort by
-        <select id="sort">
-          <option value="name">Name</option>
-          <option value="released">Latest release</option>
-        </select>
-      </label>
-      <p class="count" id="count" aria-live="polite">{plugins.length} plugins</p>
-    </div>
-
-    <div class="cols" aria-hidden="true">
-      <span>Plugin</span><span>Version</span><span>Released</span><span></span>
-    </div>
-
-    <ol class="plugins" id="list">
-      {
-        plugins.map((p) => (
-          <li
-            class="plugin-row"
-            data-name={p.slug}
-            data-released={p.release?.publishedAt ?? ""}
-            data-search={`${p.slug} ${p.title} ${p.description}`.toLowerCase()}
-          >
-            <div class="title-block">
-              <h2>
-                <a href={url(`plugins/${p.slug}/`)}>{p.title}</a>
-              </h2>
-              {p.description && <p class="desc">{p.description}</p>}
-            </div>
-            {p.release ? (
-              <span class="version">{p.release.version}</span>
-            ) : (
-              <span class="version none">No release</span>
-            )}
-            <span class="released">{formatDate(p.release?.publishedAt ?? null)}</span>
-            {p.release ? (
-              <a class="dl" href={p.release.downloadUrl}>
-                Download zip
-              </a>
-            ) : (
-              <span />
-            )}
-          </li>
-        ))
-      }
-    </ol>
-
-    <p class="empty" id="empty" hidden>
-      No plugins match that filter. Try a shorter word, or clear the field to see everything.
-    </p>
-    {
-      plugins.length === 0 && (
-        <p class="empty">
-          No plugins found. Add the <code>jcore-plugin</code> topic to a public repository in {ORG} and rebuild the site.
+    <div class="basics">
+      <section>
+        <h2><a href={repo("jcore-ilme")}>JCORE 3 theme</a></h2>
+        <p>
+          Ilme, the block theme each project starts from. Shared code lives in{" "}
+          <a href={repo("jcore-ydin")}>Ydin</a> and the default blocks in <a href={repo("jcore-lohko")}>Lohko</a>, so
+          both can be updated after the theme is customised.
         </p>
-      )
-    }
+      </section>
+      <section>
+        <h2><a href={repo("jcore-cli")}>jcore-cli</a></h2>
+        <p>
+          Sets up and runs local WordPress projects in Docker, on Linux, WSL and macOS. See the{" "}
+          <a href={`${repo("jcore-cli")}#installation`}>install instructions</a> and{" "}
+          <a href={`${repo("jcore-cli")}/blob/HEAD/docs/commands.md`}>all commands</a>.
+        </p>
+      </section>
+      <section>
+        <h2><a href={repo("jcore-skills")}>Agent skills</a></h2>
+        <p>Teach Claude Code, Cursor and other coding assistants how JCORE sites and plugins are built.</p>
+      </section>
+    </div>
+
+    <h2 class="section-title" id="plugins">Plugins</h2>
+
+    <div class="directory">
+      <div class="toolbar">
+        <label>
+          Filter plugins
+          <input id="filter" type="search" placeholder="Name or description" autocomplete="off" />
+        </label>
+        <label>
+          Sort by
+          <select id="sort">
+            <option value="name">Name</option>
+            <option value="released">Latest release</option>
+          </select>
+        </label>
+        <p class="count" id="count" aria-live="polite">{plugins.length} plugins</p>
+      </div>
+
+      <div class="cols" aria-hidden="true">
+        <span>Plugin</span><span>Version</span><span>Released</span><span></span>
+      </div>
+
+      <ol class="plugins" id="list">
+        {
+          plugins.map((p) => (
+            <li
+              class="plugin-row"
+              data-name={p.slug}
+              data-released={p.release?.publishedAt ?? ""}
+              data-search={`${p.slug} ${p.title} ${p.description}`.toLowerCase()}
+            >
+              <div class="title-block">
+                <h3>
+                  <a href={url(`plugins/${p.slug}/`)}>{p.title}</a>
+                </h3>
+                {p.description && <p class="desc">{p.description}</p>}
+              </div>
+              {p.release ? (
+                <span class="version">{p.release.version}</span>
+              ) : (
+                <span class="version none">No release</span>
+              )}
+              <span class="released">{formatDate(p.release?.publishedAt ?? null)}</span>
+              {p.release ? (
+                <a class="dl" href={p.release.downloadUrl}>
+                  Download zip
+                </a>
+              ) : (
+                <span />
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="empty" id="empty" hidden>
+        No plugins match that filter. Try a shorter word, or clear the field to see everything.
+      </p>
+      {
+        plugins.length === 0 && (
+          <p class="empty">
+            No plugins found. Add the <code>jcore-plugin</code> topic to a public repository in {ORG} and rebuild the site.
+          </p>
+        )
+      }
+    </div>
   </div>
 </Base>
 

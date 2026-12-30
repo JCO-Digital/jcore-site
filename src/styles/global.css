@@ -1,15 +1,20 @@
+/* Colours, type and shapes follow the J&Co Digital site (jco.fi). */
 :root {
-  --bg: #edf1ef;
-  --surface: #f8faf9;
-  --ink: #12251f;
-  --muted: #54655f;
-  --rule: #c6d2cd;
-  --accent: #a4243b;
-  --code-bg: #e1e9e5;
-  --btn-bg: #12251f;
-  --btn-ink: #f8faf9;
-  --font-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --bg: #faf8f2;
+  --surface: #ffffff;
+  --ink: #151515;
+  --muted: #5c5a55;
+  --rule: #e4e1d8;
+  --field: #8a877f;
+  --accent: #612daf;
+  --marker: #a782ff;
+  --code-bg: #f3f0e7;
+  --brand: #ffcd00;
+  --brand-ink: #151515;
+  --shadow: #151515;
+  --footer-bg: #151515;
+  --radius: 20px;
+  --font: "Albert Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --page: 70rem;
   color-scheme: light;
@@ -17,15 +22,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1815;
-    --surface: #14211d;
-    --ink: #e3ece8;
-    --muted: #97a9a2;
-    --rule: #2a3b35;
-    --accent: #f0899a;
-    --code-bg: #1a2a25;
-    --btn-bg: #e3ece8;
-    --btn-ink: #0e1815;
+    --bg: #151515;
+    --surface: #201f1e;
+    --ink: #faf8f2;
+    --muted: #b3afa6;
+    --rule: #383633;
+    --field: #7d7971;
+    --accent: #cbb5ff;
+    --code-bg: #2c2a28;
+    --shadow: #612daf;
+    --footer-bg: #0b0b0b;
     color-scheme: dark;
   }
 }
@@ -44,7 +50,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 1rem/1.6 var(--font-body);
+  font: 1rem/1.6 var(--font);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -55,8 +61,12 @@ main {
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--accent);
 }
 
 :focus-visible {
@@ -86,68 +96,111 @@ a {
 .site-header {
   padding-block: 1.25rem;
 }
-.site-header .wrap {
+.site-header .bar {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
+  padding: 0.75rem clamp(1.1rem, 3vw, 2rem);
+  background: var(--surface);
+  border-radius: 16px;
 }
-.brand {
-  font: 700 1.15rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-decoration: none;
+.jcore-logo {
+  display: block;
 }
 .site-header nav a {
-  color: var(--muted);
   font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 .site-header nav a:hover {
-  color: var(--accent);
+  text-decoration: underline;
 }
 
 .site-footer {
   margin-top: 5rem;
-  padding-block: 1.75rem 2.5rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
+  padding-block: 2.5rem;
+  background: var(--footer-bg);
+  color: #c9c5bb;
   font-size: 0.9rem;
 }
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
 }
-.site-footer a {
-  color: inherit;
+.site-footer a:hover {
+  color: var(--brand);
+}
+.site-footer .footer-logo {
+  margin-right: auto;
+  color: var(--brand);
+}
+.site-footer .footer-logo:hover {
+  color: #fff;
+}
+.logo {
+  display: block;
 }
 
 /* ---------- Index ---------- */
 
 .intro {
-  padding-block: clamp(2rem, 7vw, 4.5rem) 2rem;
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 2rem;
 }
 .intro h1 {
   margin: 0;
-  font: 700 clamp(2.9rem, 9vw, 6rem) / 0.95 var(--font-display);
-  letter-spacing: -0.035em;
-  font-variation-settings: "opsz" 96;
+  max-width: 18ch;
+  font: 700 clamp(2.25rem, 5vw, 3.25rem) / 1.05 var(--font);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
 }
 .intro p {
-  margin: 1.25rem 0 0;
+  margin: 0.9rem 0 0;
   max-width: 46ch;
-  font-size: 1.15rem;
-  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1.45;
 }
 
+.basics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1rem;
+}
+.basics section {
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.basics h2 {
+  margin: 0;
+  font: 600 1.25rem/1.2 var(--font);
+  letter-spacing: -0.015em;
+}
+.basics p {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+.section-title {
+  margin: 3rem 0 1.1rem;
+  font: 600 2rem/1 var(--font);
+  letter-spacing: -0.03em;
+  scroll-margin-top: 1rem;
+}
+
+.directory {
+  padding: 0.5rem clamp(1.1rem, 3vw, 2rem);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
   align-items: end;
   padding-block: 1rem;
-  border-block: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .toolbar label {
   display: grid;
@@ -161,8 +214,8 @@ a {
   font-size: 1rem;
   color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border: 1px solid var(--field);
+  border-radius: 4px;
   padding: 0 0.75rem;
   height: 2.6rem;
 }
@@ -203,25 +256,24 @@ a {
 .plugin-row[hidden] {
   display: none;
 }
-.plugin-row:hover {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
+.plugin-row:last-child {
+  border-bottom: 0;
 }
-.plugin-row h2 {
+.plugin-row h3 {
   margin: 0;
-  font: 600 1.45rem/1.15 var(--font-display);
+  font: 600 1.3rem/1.2 var(--font);
   letter-spacing: -0.015em;
 }
-.plugin-row h2 a {
-  color: var(--ink);
+.plugin-row h3 a {
   text-decoration: none;
 }
 /* Stretch the title link over the whole row. */
-.plugin-row h2 a::after {
+.plugin-row h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.plugin-row h2 a:hover {
+.plugin-row h3 a:hover {
   color: var(--accent);
 }
 .plugin-row .desc {
@@ -230,7 +282,7 @@ a {
   max-width: 60ch;
 }
 .version {
-  font: 600 1.5rem/1 var(--font-display);
+  font: 600 1.25rem/1 var(--font);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -249,7 +301,18 @@ a {
 .plugin-row .dl {
   position: relative; /* sits above the stretched title link */
   z-index: 1;
-  justify-self: start;
+  justify-self: end;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.plugin-row .dl:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
 }
 
 .empty {
@@ -293,12 +356,11 @@ a {
   font-size: 0.95rem;
 }
 .plugin-head {
-  padding-block: 1.5rem 2rem;
-  border-bottom: 1px solid var(--ink);
+  padding-block: 1.25rem 2rem;
 }
 .plugin-head h1 {
   margin: 0;
-  font: 700 clamp(2.2rem, 6vw, 4rem) / 1 var(--font-display);
+  font: 700 clamp(2rem, 5vw, 3.25rem) / 1.05 var(--font);
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -311,17 +373,28 @@ a {
 
 .detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  gap: 3.5rem;
-  padding-top: 2.5rem;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1rem;
   align-items: start;
+}
+.detail > .prose,
+.sidebar {
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.detail > .prose {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
 }
 .sidebar {
   position: sticky;
-  top: 1.5rem;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
 }
 .sidebar .big-version {
-  font: 700 2.6rem/1 var(--font-display);
+  font: 700 2.6rem/1 var(--font);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -336,22 +409,24 @@ a {
 .btn {
   display: inline-block;
   padding: 0.7rem 1.1rem;
-  border-radius: 6px;
-  background: var(--btn-bg);
-  color: var(--btn-ink);
+  border-radius: 4px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  box-shadow: 5px 5px 0 var(--shadow);
   font-weight: 600;
   text-decoration: none;
 }
 .btn:hover {
-  background: var(--accent);
-  color: #fff;
+  color: var(--brand-ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  translate: 3px 3px;
 }
 .sidebar .btn {
   display: block;
   text-align: center;
 }
 .hint {
-  margin: 0.5rem 0 0;
+  margin: 1rem 0 0;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -393,10 +468,10 @@ a {
 @media (max-width: 52rem) {
   .detail {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
   }
   .sidebar {
     position: static;
+    max-height: none;
     order: -1;
   }
 }
@@ -409,14 +484,14 @@ a {
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-family: var(--font-display);
+  font-family: var(--font);
   letter-spacing: -0.015em;
   line-height: 1.2;
   margin: 2.2em 0 0.6em;
   scroll-margin-top: 1rem;
 }
 .prose h1 {
-  font: 700 1.9rem/1.15 var(--font-display);
+  font: 700 1.9rem/1.15 var(--font);
   margin: 2em 0 0.6em;
 }
 .prose h2 {
@@ -442,6 +517,9 @@ a {
 .prose p,
 .prose li {
   max-width: 72ch;
+}
+.prose ul > li::marker {
+  color: var(--marker);
 }
 .prose li + li {
   margin-top: 0.25em;

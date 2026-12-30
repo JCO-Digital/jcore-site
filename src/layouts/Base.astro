@@ -1,14 +1,15 @@
 ---
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/albert-sans";
 import "../styles/global.css";
-import { ORG, SITE_TITLE, url } from "../config";
+import JcoreLogo from "../components/JcoreLogo.astro";
+import Logo from "../components/Logo.astro";
+import { COMPANY, COMPANY_URL, ORG, SITE_TITLE, url } from "../config";
 
 interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = `WordPress plugins maintained by ${ORG}.` } = Astro.props;
+const { title, description = `The WordPress theme, tools and plugins behind the sites ${COMPANY} builds.` } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(new Date());
 ---
@@ -25,8 +26,10 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={url()}>{SITE_TITLE}</a>
-        <nav aria-label="External"><a href={`https://github.com/${ORG}`}>{ORG} on GitHub</a></nav>
+        <div class="bar">
+          <a class="brand" href={url()}><JcoreLogo /></a>
+          <nav aria-label="External"><a href={`https://github.com/${ORG}`}>{COMPANY} on GitHub</a></nav>
+        </div>
       </div>
     </header>
     <main>
@@ -34,6 +37,7 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
     </main>
     <footer class="site-footer">
       <div class="wrap">
+        <a class="footer-logo" href={COMPANY_URL}><Logo /></a>
         <span>Generated from GitHub on {built} (UTC).</span>
         <a href={url("plugins.json")}>plugins.json</a>
       </div>

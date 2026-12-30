@@ -1,11 +1,13 @@
-# JCORE plugins site
+# JCORE site
 
-A static site that lists every JCORE WordPress plugin in the `JCO-Digital` GitHub
-organisation. For each plugin it shows the latest release, a download link and the
+The site at [jcore.fi](https://jcore.fi): a short introduction to J&Co Digital's JCORE
+theme and tools, and a directory of every JCORE WordPress plugin in the `JCO-Digital`
+GitHub organisation. For each plugin it shows the latest release, a download link and the
 repository's README as the info page. Built with [Astro](https://astro.build) and
 deployed to GitHub Pages.
 
-Everything is read from the GitHub API at build time. There is no database and no
+The directory is read from the GitHub API at build time. The introduction is plain text in
+`src/pages/index.astro`. There is no database and no
 server to maintain.
 
 ## How plugins get listed
@@ -113,7 +115,7 @@ src/config.ts            org, topic and discovery settings
 src/lib/github.ts        GitHub REST calls (repos, latest release, README)
 src/lib/markdown.ts      README rendering, link rewriting, sanitising
 src/lib/plugins.ts       turns raw API data into what the pages use
-src/pages/index.astro    filterable list
+src/pages/index.astro    introduction and filterable plugin list
 src/pages/plugins/[slug].astro   one page per plugin
 src/pages/plugins.json.ts        machine-readable list
 src/styles/global.css    all styling (light and dark)
